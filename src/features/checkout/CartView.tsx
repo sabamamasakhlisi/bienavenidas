@@ -144,7 +144,7 @@ export function CartView({
             <div className="min-w-0">
               <Link
                 href={`/libros/${line.slug}`}
-                className="bask-font text-[17px] italic underline-offset-4 hover:underline"
+                className="bask-font text-[17px] font-bold underline-offset-4 hover:underline"
               >
                 {line.title}
               </Link>

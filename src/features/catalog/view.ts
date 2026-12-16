@@ -22,6 +22,8 @@ export type BookView = {
   isOpenCall: boolean;
   isComingSoon: boolean;
   isSoldOut: boolean;
+  /** Ready to buy, but not yet in hand — the plate says so instead of its price. */
+  isPreorder: boolean;
   /**
    * This title's own stock status, already translated — "Próximamente",
    * "Agotado", and so on. Pre-resolved because `Reader` has only the `libros`
@@ -51,6 +53,7 @@ export function toView(
     isComingSoon: book.stock === "coming_soon",
     // Live, from the shop's own count — not the catalogue's static status.
     isSoldOut: book.stock === "out_of_stock" || book.stock === "out_of_print",
+    isPreorder: book.stock === "preorder",
     stockLabel,
   };
 }

@@ -27,7 +27,7 @@ export function MerchSection({
       <div className="merch-layout mx-auto w-full max-w-[var(--content-max)]">
         <h2
           style={{ gridArea: "title" }}
-          className="bask-font max-w-[26ch] text-[15px] leading-snug md:text-[17px]"
+          className="bask-font max-w-[26ch] text-[15px] leading-snug font-bold md:text-[17px]"
         >
           {merch.title}
         </h2>
