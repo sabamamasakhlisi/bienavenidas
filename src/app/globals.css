@@ -437,3 +437,112 @@ body:has([data-ground="poster"]) {
   grid-template-columns: var(--col-text) var(--col-control) minmax(0, 1fr);
   grid-template-areas: "text control lead";
 }
+
+/*
+ * The witch-gate checkmark.
+ *
+ * `pathLength="1"` on the stroke lets the draw-in use plain fractions — 1
+ * full dash, animated down to 0 — rather than a hand-measured path length
+ * that would silently go stale the next time the artwork changes. The tick
+ * settles past its final size by a few percent before easing back — just
+ * enough to read as drawn rather than static, without the snappy overshoot
+ * of a UI toggle.
+ */
+@keyframes witch-check-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(6deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06) rotate(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(6deg);
+  }
+}
+
+@keyframes witch-check-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.witch-check-mark {
+  animation: witch-check-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.witch-check-mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: witch-check-draw 460ms 70ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/*
+ * The dialog itself: a soft pop on open, and a matching pop-out on close.
+ *
+ * A native `<dialog>` has no closing transition of its own — `close()` just
+ * unmounts it on the spot — so `WitchGate` adds `.is-closing` first and waits
+ * out this animation's duration before actually calling `close()`. Opening
+ * needs no such choreography: `[open]` lands the moment `showModal()` runs,
+ * and the browser plays `.witch-gate`'s own animation from there.
+ */
+@keyframes witch-gate-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes witch-gate-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(6px);
+  }
+}
+
+@keyframes witch-gate-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes witch-gate-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.witch-gate {
+  animation: witch-gate-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.witch-gate::backdrop {
+  animation: witch-gate-backdrop-in 420ms ease-out both;
+}
+
+.witch-gate.is-closing {
+  animation: witch-gate-out 320ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.witch-gate.is-closing::backdrop {
+  animation: witch-gate-backdrop-out 320ms ease-in both;
+}

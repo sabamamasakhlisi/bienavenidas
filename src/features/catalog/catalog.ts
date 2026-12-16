@@ -12,9 +12,44 @@ import type { Locale } from "@/i18n/config";
  */
 const books: Book[] = [
   {
+    slug: "witches-used-to-rule-the-web",
+    isbn: "978-84-09-96288-4" as ISBN,
+    title:
+      "< WITCHES (USED TO) RULE THE WEB: Domestic Tasks, (De-)Tangled Machinery and the Wish for Absolute Automation >",
+    subtitle:
+      "Beneath artificial branches, the witches hide in data dust, brewing poison to fight for digital existence. They attract, disturb, remix, poison, hex and hack their web back, informing all allied witches: the glitches in totalitarian binary systems. Their knowledge is threatened by alt-right techno-capitalist standards and eugenic fetishisation of power. They embrace the gaps, claiming information from chaos, not quality. Witches are back, by glitching, memeing, poisoning, becoming unreadable; they rule the web.",
+    authors: [
+      { slug: "veronica-obenauer", name: "Veronica Obenauer", bio: {} },
+    ],
+    description:
+      "As we transfer to a new subcategory of capitalism, it seems like our solidarity human togetherness is going back to conditions from a past century, as Federici explains that “[...] in the history of capitalism, ‘going back’ was a means of stepping forward, from the viewpoint of establishing the conditions for capital accumulation.” [173] This is also applicable to today’s happenings. Capitalism takes its progress with the internet as an accelerator of ideals and consumption, following a personal economical crisis, with a flooding of bad news and false information. Its lunacy became our reality.",
+    quote:
+      "Beneath artificial branches, the witches hide in data dust, brewing poison to fight for digital existence. They attract, disturb, remix, poison, hex and hack their web back, informing all allied witches: the glitches in totalitarian binary systems. Their knowledge is threatened by alt-right techno-capitalist standards and eugenic fetishization of power. They embrace the gaps, claiming information from chaos, not quality. Witches are back, by glitching, memeing, poisoning, becoming unreadable; they rule the web. About (digital) caring, weaving, computing, and today's condition of constant algorithmic nurture and its techno-feudalist effects on our tender existence.",
+    price: { amount: 2200, currency: "EUR" },
+    // The book is ready to sell: pre-order instead of the notice-me mail of
+    // an unfinished title.
+    stock: "preorder",
+    pageCount: 288,
+    publishedAt: "2026-12-26",
+    credits:
+      "Introduced by Ester Freider and Noemi Biasetton\nFirst edition bien*venidas 2026\nDesign by Veronica Obenauer",
+    spine: { color: "#e8e6e1", width: 30 },
+    coverTone: "#dedbd5",
+    coverAspect: 0.657,
+    // Same width as `joven-chica`, so the two stand the same size open.
+    shelfWidth: 300,
+    // Proportion of `witches-used-to-rule-the-web.spine.*`, measured by
+    // `pnpm covers` — correct it here if that reports a different ratio.
+    spineAspect: 0.0924,
+    shelfLean: -3,
+    // No translations: the book is written in English and reads in English
+    // here, whichever language the interface is in. Only the chrome around it
+    // — "Reserva anticipada" — follows the reader.
+  },
+  {
     slug: "joven-chica",
     isbn: "9788409906796" as ISBN,
-    title: "Primeros materiales para una teoría de la Joven-Chica",
+    title: "< Primeros materiales para una teoría de la Joven-Chica >",
     authors: [{ slug: "tiqqun", name: "TIQQUN", bio: {} }],
     description:
       "Todas somos Jóvenes-Chicas. Todas somos nuestra propia jefa, mandamases, controladoras, estilistas y cirujanas de sí mismas, chulas y putas. Todas somos reinas amputadas frente a las escalerillas de un trono que no hace más que cambiar de rostro y parecerse a todas nuestras madres. En la estetización total, el vaciamiento y agotamiento afectivo que vivimos, somos las hijas predilectas de un dios que no nos dió más arma que un cuerpo fagocitador de capitales varios. ¿Cómo vamos entonces a mirar más allá de nuestros ombligos?",
@@ -37,50 +72,13 @@ const books: Book[] = [
           "La intimidad de la Joven-Chica, se ve equiparada a toda intimidad, convirtiéndose así en algo anónimo, externo y objetal. La Joven-Chica nunca crea nada, se recrea a sí misma. Dotando a los jóvenes y a las mujeres de un valor añadido simbólico absurdo, convirtiéndolos en portadores exclusivos de los dos nuevos conocimientos esotéricos propios de la nueva organización social, aquella del consumo y de la seducción, el Espectáculo ha liberado así a los esclavos del pasado.\nNo obstante, los ha liberado COMO ESCLAVOS.",
       },
       en: {
-        title: "Preliminary Materials for a Theory of the Young-Girl",
+        title: "< Preliminary Materials for a Theory of the Young-Girl >",
         description:
           "We are all Young-Girls. We are all our own boss, ringleader, controller, stylist and surgeon, pimp and whore. We are all amputated queens at the foot of a throne that does nothing but change face and resemble all our mothers. In the total aestheticisation, the hollowing out and affective exhaustion we live in, we are the favourite daughters of a god who gave us no weapon but a body that devours capital of every kind. How then are we to look beyond our own navels?",
         quote:
           "The intimacy of the Young-Girl is made equivalent to all intimacy, becoming something anonymous, external, objectal. The Young-Girl never creates anything, she recreates herself. By endowing the young and women with an absurd symbolic added value, making them the exclusive bearers of the two new esoteric forms of knowledge proper to the new social order — that of consumption and of seduction — the Spectacle has liberated the slaves of the past.\nAnd yet it has liberated them AS SLAVES.",
       },
     },
-  },
-  {
-    slug: "witches-used-to-rule-the-web",
-    isbn: "9788412000002" as ISBN,
-    title:
-      "WITCHES (USED TO) RULE THE WEB. Domestic Tasks, (De-)Tangled Machinery and Poisoning The Wish For Absolute Automation",
-    authors: [
-      { slug: "veronica-obenauer", name: "Veronica Obenauer", bio: {} },
-    ],
-    description:
-      "Dedicated 2 all bittersweet scrollers, always caretaking, 4ever and never notification-on-mute, grass-touching lovers/haters of the internet. <3",
-    quote:
-      "Beneath artificial branches, the witches hide in data dust, brewing poison to fight for digital existence. They attract, disturb, remix, poison, hex and hack their web back, informing all allied witches: the glitches in totalitarian binary systems. Their knowledge is threatened by alt-right techno-capitalist standards and eugenic fetishization of power. They embrace the gaps, claiming information from chaos, not quality. Witches are back, by glitching, memeing, poisoning, becoming unreadable; they rule the web. About (digital) caring, weaving, computing, and today's condition of constant algorithmic nurture and its techno-feudalist effects on our tender existence.",
-    price: { amount: 2000, currency: "EUR" },
-    // Still in the making: the entry announces it and takes notice-me mail
-    // instead of offering a price.
-    stock: "coming_soon",
-    // And the cover isn't finished, so the entry artwork stands in for it
-    // everywhere until it is.
-    coverPending: true,
-    pageCount: 148,
-    publishedAt: "2026-01-01",
-    credits: "cc. 2026 Veronica Obenauer\nPrimera edición",
-    spine: { color: "#e8e6e1", width: 30 },
-    coverTone: "#dedbd5",
-    coverAspect: 0.666,
-    shelfWidth: 225,
-    // No spine artwork exists yet, and the file that did showed a slice of the
-    // unfinished cover. Until there is one, the shelf cuts a strip from the
-    // entry image instead — the same width the real spine had, so the shelf's
-    // rhythm doesn't change when the proper art arrives.
-    spineAspect: 0.184,
-    spineFrom: "witches-used-to-rule-the-web.detail",
-    shelfLean: -3,
-    // No translations: the book is written in English and reads in English
-    // here, whichever language the interface is in. Only the chrome around it
-    // — "Próximamente", "Avísame" — follows the reader.
   },
   {
     slug: "open-call-sad-girls",
@@ -156,13 +154,13 @@ export const shelfLayout: ShelfItem[] = [
   { kind: "spine", color: "#FFBDA5", width: 38, height: 50, lean: -6 },
   { kind: "spine", color: "#A4E0BC", width: 40, height: 59 },
   { kind: "spine", color: "#E5E2E2", width: 52, height: 54 },
-  { kind: "book", slug: "joven-chica" },
+  { kind: "book", slug: "witches-used-to-rule-the-web" },
   { kind: "spine", color: "#E6A8D4", width: 30, height: 57, lean: 4 },
   { kind: "spine", color: "#E6F5C0", width: 44, height: 52 },
   { kind: "spine", color: "#A4E0BC", width: 26, height: 49, lean: 3 },
   { kind: "spine", color: "#E5E2E2", width: 60, height: 50, lean: 5 },
   { kind: "spine", color: "#F5C8E8", width: 42, height: 56, lean: -3, compact: true },
-  { kind: "book", slug: "witches-used-to-rule-the-web" },
+  { kind: "book", slug: "joven-chica" },
   { kind: "spine", color: "#61A0D3", width: 36, height: 51 },
   { kind: "spine", color: "#FFBDA5", width: 48, height: 58, lean: 2 },
   { kind: "spine", color: "#E6F5C0", width: 28, height: 50, lean: -2 },
@@ -191,7 +189,11 @@ export const shelfLayout: ShelfItem[] = [
  * Each slug opens in turn; the last one is left open as the shelf's resting
  * state. Hovering another title takes over, and releasing returns here.
  */
-export const shelfIntro = ["open-call-sad-girls", "joven-chica"] as const;
+export const shelfIntro = [
+  "open-call-sad-girls",
+  "joven-chica",
+  "witches-used-to-rule-the-web",
+] as const;
 
 export async function getAllBooks(): Promise<Book[]> {
   return books;

@@ -25,12 +25,16 @@ export function AddToCart({
   item,
   title,
   price,
+  label,
 }: {
   item: CartItem;
   /** Localized, and what the cart line is labelled with. */
   title: string;
   /** Formatted for display — the plate's face. */
   price: string;
+  /** Overrides the plate's face — a title taking pre-orders says so rather
+   * than naming a price it can't yet collect. */
+  label?: string;
 }) {
   const { add, lines } = useCart();
   const t = useTranslations("book");
@@ -50,9 +54,9 @@ export function AddToCart({
       <button
         type="button"
         onClick={handleAdd}
-        className="w-full cursor-pointer bg-brand px-4 py-2 text-center text-[13px] text-foreground transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+        className="w-full cursor-pointer bg-brand px-4 py-2 text-center text-[13px] text-accent transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
       >
-        {justAdded ? t("added") : price}
+        {justAdded ? t("added") : (label ?? price)}
         <span className="sr-only">
           {" — "}
           {t("addToCart", { title })}

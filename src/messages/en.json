@@ -14,6 +14,11 @@
     "contacto": "Contact",
     "cart": "Cart"
   },
+  "witchGate": {
+    "label": "Are you a witch?",
+    "verifying": "Verifying…",
+    "verified": "Welcome, witch."
+  },
   "metadata": {
     "title": "BIEN*VENIDAS — Independent press",
     "description": "We are an independent press based in Madrid and Barcelona. We are a refuge for messy, decentred stories, research, essays and reflection.",

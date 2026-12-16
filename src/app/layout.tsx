@@ -8,6 +8,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { CartProvider } from "@/features/checkout/cart";
+import { WitchGate } from "@/features/witch-gate/WitchGate";
 import { dirFor, isLocale, defaultLocale } from "@/i18n/config";
 import { SITE_NAME, openGraphFor, siteUrl } from "@/lib/site";
 
@@ -83,6 +84,7 @@ export default async function RootLayout({
       <body className="relative flex min-h-full flex-col">
         {/* Locale and messages are inherited from the server render. */}
         <NextIntlClientProvider>
+          <WitchGate />
           <CartProvider>
             <Header />
             <main className="flex-1">{children}</main>

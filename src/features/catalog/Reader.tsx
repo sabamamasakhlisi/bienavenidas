@@ -37,6 +37,13 @@ import type { BookView } from "./view";
 /** The quote is set in the accent on mobile, as in the design. */
 const QUOTE_COLOUR = "#F5C8E8";
 
+/**
+ * Set as in the design, in every locale — "pre-order", not its translation.
+ * The plate is a wink at the reader rather than a stock-status label, and a
+ * wink translated stops reading as one.
+ */
+const PREORDER_LABEL = "pre-order <3";
+
 export function Reader({
   views,
   layout,
@@ -159,9 +166,9 @@ export function Reader({
               {view.stockLabel}
             </h2>
           ) : (
-            <h2 className="bask-font text-[15px] italic">
+            <h2 className="bask-font text-[15px] font-bold">
               {view.title}
-              <span className="not-italic">, {view.author}</span>
+              <span className="font-normal">, {view.author}</span>
             </h2>
           );
 
@@ -184,6 +191,9 @@ export function Reader({
               item={view.book}
               title={view.title}
               price={view.price}
+              // Nothing to collect yet, so the plate names the offer rather
+              // than a price it can't charge until the title exists.
+              label={view.isPreorder ? PREORDER_LABEL : undefined}
             />
           );
 
