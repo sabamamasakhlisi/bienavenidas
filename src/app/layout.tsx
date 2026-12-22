@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import localFont from "next/font/local";
 
+import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 
@@ -51,8 +52,10 @@ const switzer = localFont({
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("metadata");
-  const locale = await getLocale();
+  const [t, locale] = await Promise.all([
+    getTranslations("metadata"),
+    getLocale(),
+  ]);
 
   return {
     metadataBase: siteUrl(),
@@ -91,6 +94,7 @@ export default async function RootLayout({
             <Footer />
           </CartProvider>
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
