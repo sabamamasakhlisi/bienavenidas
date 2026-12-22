@@ -51,8 +51,10 @@ const switzer = localFont({
 export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("metadata");
-  const locale = await getLocale();
+  const [t, locale] = await Promise.all([
+    getTranslations("metadata"),
+    getLocale(),
+  ]);
 
   return {
     metadataBase: siteUrl(),

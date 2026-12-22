@@ -20,13 +20,17 @@ import { toMerchView, toView } from "./view";
  * genuinely identical instead of two copies that drift.
  */
 export async function CatalogPage() {
-  const rawLocale = await getLocale();
+  // Nothing below depends on anything else here, so every lookup — the
+  // locale, both translation namespaces, and the two Supabase-backed catalog
+  // reads — fires in one wave instead of five round trips back to back.
+  const [rawLocale, t, tBook, books, merch] = await Promise.all([
+    getLocale(),
+    getTranslations("libros"),
+    getTranslations("book"),
+    getAllBooks().then((all) => withLiveShop(attachCovers(all))),
+    getAllMerch().then((all) => withLiveMerch(attachMerchArtAll(all))),
+  ]);
   const locale = isLocale(rawLocale) ? rawLocale : defaultLocale;
-
-  const t = await getTranslations("libros");
-  const tBook = await getTranslations("book");
-  const books = await withLiveShop(attachCovers(await getAllBooks()));
-  const merch = await withLiveMerch(attachMerchArtAll(await getAllMerch()));
 
   // Merch says which entry it sits below; anything that names no entry, or
   // names one that isn't shown, falls to the end rather than vanishing.

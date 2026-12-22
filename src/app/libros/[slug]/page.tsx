@@ -137,12 +137,15 @@ export default async function BookPage({ params }: Props) {
     notFound();
   }
 
-  const book = await withLiveShopBook(attachCover(found));
-
-  const locale = await resolveLocale();
+  // The live-stock lookup and the translation/locale reads don't depend on
+  // one another, so they go out together instead of one after another.
+  const [book, locale, t, tCommon] = await Promise.all([
+    withLiveShopBook(attachCover(found)),
+    resolveLocale(),
+    getTranslations("book"),
+    getTranslations("common"),
+  ]);
   const { title, subtitle, description } = localizeBook(book, locale);
-  const t = await getTranslations("book");
-  const tCommon = await getTranslations("common");
 
   const price = formatPrice(book.price, locale);
   const comingSoon = book.stock === "coming_soon";
