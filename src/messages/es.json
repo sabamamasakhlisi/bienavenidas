@@ -84,16 +84,18 @@
       "legend": "¿Adónde lo enviamos?",
       "zones": {
         "es": "España",
-        "eu": "Otro país de la UE"
+        "eu": "Otro país de la UE",
+        "uk": "Reino Unido"
       },
       "methods": {
         "ordinario": "Envío ordinario nacional",
         "certificado": "Envío certificado nacional",
-        "eu": "Envío UE"
+        "eu": "Envío UE",
+        "uk": "Envío Reino Unido"
       },
       "chooseAtCheckout": "Eliges el tipo de envío al pagar."
     },
-    "shippingNote": "Envíos a España y la UE, añadidos al pagar. Pago seguro con Stripe.",
+    "shippingNote": "Envíos a España, la UE y el Reino Unido, añadidos al pagar. Pago seguro con Stripe.",
     "checkout": "Pagar",
     "redirecting": "Abriendo el pago…",
     "errors": {
