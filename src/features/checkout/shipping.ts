@@ -12,7 +12,7 @@
  * its countries and its rates. An address outside the zone can't be entered.
  */
 
-export const SHIPPING_ZONES = ["es", "eu"] as const;
+export const SHIPPING_ZONES = ["es", "eu", "uk"] as const;
 export type ShippingZone = (typeof SHIPPING_ZONES)[number];
 
 export function isShippingZone(value: unknown): value is ShippingZone {
@@ -34,6 +34,9 @@ export const SHIPPING_METHODS = {
     { id: "certificado", amount: 870, name: "Envío certificado nacional" },
   ],
   eu: [{ id: "eu", amount: 953, name: "Envío EU" }],
+  // Same rate as the rest of the EU, billed under its own label since the UK
+  // hasn't been part of the EU zone since Brexit.
+  uk: [{ id: "uk", amount: 953, name: "Envío Reino Unido" }],
 } as const satisfies Record<
   ShippingZone,
   readonly { id: string; amount: number; name: string }[]
@@ -51,7 +54,8 @@ export function shippingMethodName(id: string | undefined): string | null {
 export type ShippingMethod =
   (typeof SHIPPING_METHODS)[ShippingZone][number]["id"];
 
-/** Where each zone ships. Spain on its own; the rest of the EU together. */
+/** Where each zone ships. Spain on its own; the rest of the EU together;
+ * the UK on its own since it left the EU. */
 export const ZONE_COUNTRIES = {
   es: ["ES"],
   eu: [
@@ -59,4 +63,5 @@ export const ZONE_COUNTRIES = {
     "PL", "CZ", "SK", "SI", "HR", "HU", "RO", "BG", "GR", "CY", "MT", "EE",
     "LV", "LT",
   ],
+  uk: ["GB"],
 } as const satisfies Record<ShippingZone, readonly string[]>;
